@@ -51,7 +51,7 @@ export default function Footer() {
           {/* Contact */}
           <div className="footer-links-col">
             <p className="footer-col-title">Contact</p>
-            <a href="mailto:bibashgautam@gmail.com" className="footer-link">bibashgautam@gmail.com</a>
+            <a href="mailto:bibashgautam.official@gmail.com" className="footer-link">bibashgautam.official@gmail.com</a>
             <a href="tel:+12896003517"              className="footer-link">+1 289-600-3517</a>
             <p className="footer-link-text">Niagara Falls, ON, Canada</p>
             <a href="/Bibash_Gautam_Resume.pdf" download className="btn btn-primary footer-cv-btn">

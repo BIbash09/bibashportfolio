@@ -9,7 +9,6 @@ import Experience from './components/Experience'
 import Education from './components/Education'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import Cursor from './components/Cursor'
 import ProjectDetail from './pages/ProjectDetail'
 
 function ScrollToTop() {
@@ -34,7 +33,6 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      <Cursor />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />

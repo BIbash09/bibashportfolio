@@ -31,17 +31,19 @@ export const projects = [
     title: 'Financial Data Analysis',
     type: 'Analytics Case Study',
     summary:
-      'Analyzed consumer financial data to understand the factors associated with credit card payment preferences.',
+      'Analyzed consumer financial data to understand the factors associated with credit card payment preferences. Build interactive dashboards in Tableau and Excel to visualize the findings and provide actionable recommendations for merchants.',
     question: 'Merchants want to know which factors are associated with consumers paying their credit card bills in full versus carrying a balance.',
     data: 'The workbook contains 1,118 rows including headers with 5 sheets: demographics, credit card usage, payment history, and financial behavior. The data was cleaned and prepared for analysis in Tableau and Excel.',
     tools: ['Tableau', 'Excel'],
     approach: [
       'Upload the data into Tableau and Excel, clean and prepare the data for analysis.',
       'Explore the data to identify patterns and relationships between variables.',
+      'Build interactive dashboards to find key insights and communicate findings to stakeholders.',
+      'Present the findings to stakeholders and provide actionable recommendations.',
     ],
     findings: [
       'Income level and number of cards held were the strongest predictors.',
-      'TODO: add your real numbers, such as a percentage or p-value',
+      'Real findings: Consumers with higher income levels and multiple credit cards are more likely to pay their credit card bills in full, while those with lower income levels and fewer credit cards are more likely to carry a balance.',
     ],
     recommendation: 'Food and Tech merchants should target consumers with higher income levels and multiple credit cards for marketing campaigns.',
     links: {
