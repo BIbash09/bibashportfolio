@@ -5,8 +5,8 @@ import { HiMail, HiPhone, HiLocationMarker, HiPaperAirplane } from 'react-icons/
 import './Contact.css';
 
 const contactInfo = [
-  { icon: <HiMail />, label: 'Email', value: 'bibashgautam@gmail.com', href: 'mailto:bibashgautam@gmail.com' },
-  { icon: <HiPhone />, label: 'Phone', value: '+1 289-600-3517', href: 'tel:+12896003517' },
+  { icon: <HiMail />, label: 'Email', value: 'bibashgautam.official@gmail.com', href: 'mailto:bibashgautam.official@gmail.com' },
+  { icon: <HiPhone />, label: 'Phone', value: '+1 289-600-3517', href: 'tel:+12899695617' },
   { icon: <HiLocationMarker />, label: 'Location', value: 'Niagara Falls, ON, Canada', href: 'https://www.google.com/maps/search/?api=1&query=Niagara+Falls%2C+Ontario%2C+Canada' },
   { icon: <FaLinkedin />, label: 'LinkedIn', value: 'linkedin.com/in/bibash-gautam', href: 'https://www.linkedin.com/in/bibash-gautam/' },
   { icon: <FaGithub />, label: 'GitHub', value: 'github.com/BIbash09', href: 'https://github.com/BIbash09' },
@@ -23,7 +23,7 @@ export default function Contact() {
     e.preventDefault();
     const subject = encodeURIComponent(form.subject);
     const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
-    window.location.href = `mailto:bibashgautam@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:bibashgautam.official@gmail.com?subject=${subject}&body=${body}`;
     setDraftOpened(true);
   };
 

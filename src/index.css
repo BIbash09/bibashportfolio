@@ -11,11 +11,11 @@ html[data-theme] {
   --radius: 20px;
   --radius-sm: 12px;
   --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  --orange: #F7941D;
-  --orange-dark: #d4780e;
-  --orange-light: #ffb04d;
-  --orange-glow: rgba(247, 148, 29, 0.28);
-  --orange-subtle: rgba(247, 148, 29, 0.08);
+   --orange: var(--accent);
+  --orange-dark: var(--accent);
+  --orange-light: var(--accent-hover);
+  --orange-glow: var(--accent-glow);
+  --orange-subtle: var(--accent-subtle);
   --orange: var(--accent);
   --orange-dark: var(--accent);
   --orange-light: var(--accent-hover);
@@ -23,7 +23,7 @@ html[data-theme] {
   --orange-subtle: var(--accent-subtle);
 }
 [data-theme='light'] {
-  --bg: #f5efe3;          /* aged paper */
+  --bg: #f5efe3;
   --bg-2: #efe7d6;
   --bg-3: #e8dec9;
   --section-bg: #f5efe3;
@@ -34,34 +34,30 @@ html[data-theme] {
   --text: #2e2a24;
   --text-muted: #6b6355;
   --text-soft: #4d463a;
-  --accent: #8f4a36;      /* muted terracotta */
+  --accent: #8f4a36;
   --accent-hover: #773b2a;
   --on-accent: #fbf7ee;
   --accent-subtle: rgba(143, 74, 54, 0.08);
   --accent-glow: rgba(143, 74, 54, 0.15);
 }
-
 [data-theme='dark'] {
-[data-theme='dark'] {
-  --bg: #1b1f27;
-  --bg-2: #1f242d;
-  --bg-3: #252b35;
-  --section-bg: #1b1f27;
-  --surface: #232831;
-  --surface-hover: #2b313c;
-  --border: #323946;
-  --border-hover: #4a5365;
-  --text: #e9e6dc;
-  --text-muted: #a9aebb;
-  --text-soft: #c8ccd6;
-  --accent: #c9a86a;
-  --accent-hover: #dbbf86;
-  --on-accent: #1b1f27;
-  --accent-subtle: rgba(201, 168, 106, 0.10);
-  --accent-glow: rgba(201, 168, 106, 0.18);
+  --bg: #141311;
+  --bg-2: #181714;
+  --bg-3: #1e1d19;
+  --section-bg: #141311;
+  --surface: #1b1a17;
+  --surface-hover: #232220;
+  --border: #2c2a25;
+  --border-hover: #48453d;
+  --text: #ece6d8;
+  --text-muted: #a39d8e;
+  --text-soft: #cfc8b7;
+  --accent: #d9d2c0;
+  --accent-hover: #ece6d8;
+  --on-accent: #141311;
+  --accent-subtle: rgba(236, 230, 216, 0.06);
+  --accent-glow: rgba(236, 230, 216, 0.05);
 }
-}
-
 html { scroll-behavior: smooth; }
 
 :focus-visible {

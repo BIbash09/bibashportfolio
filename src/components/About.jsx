@@ -14,7 +14,7 @@ const interests = [
 
 const stats = [
   { num: '2+', label: 'Years Professional Experience' },
-  { num: 'MDA', label: 'Master’s In Progress' },
+  { num: 'MDA', label: 'Master’s Degree' },
   { num: '3', label: 'Languages' },
 ];
 

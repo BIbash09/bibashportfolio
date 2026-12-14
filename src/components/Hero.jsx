@@ -94,7 +94,7 @@ export default function Hero() {
               </a>
             ))}
             <span className="social-divider" />
-            <a className="social-note" href="mailto:bibashgautam@gmail.com">bibashgautam@gmail.com</a>
+            <a className="social-note" href="mailto:bibashgautam.official@gmail.com">bibashgautam.official@gmail.com</a>
           </motion.div>
         </div>
 
