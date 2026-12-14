@@ -16,22 +16,33 @@ export default function Contact() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [draftOpened, setDraftOpened] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
 
-  const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value });
-  const handleSubmit = e => {
+  const handleSubmit = async e => {
     e.preventDefault();
-    const subject = encodeURIComponent(form.subject);
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
-    window.location.href = `mailto:bibashgautam.official@gmail.com?subject=${subject}&body=${body}`;
-    setDraftOpened(true);
+    setStatus('sending');
+    try {
+      const res = await fetch('https://formspree.io/f/mbgyyyen', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(form),
+      });
+      if (res.ok) {
+        setStatus('sent');
+        setForm({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
     <section id="contact" className="contact-section">
       <img src="/purpleblur.png" alt="" className="contact-blur-l" aria-hidden="true" />
       <img src="/purpleblur.png" alt="" className="contact-blur-r" aria-hidden="true" />
-      <img src="/Vector2.png"    alt="" className="contact-blob-y"  aria-hidden="true" />
+      <img src="/Vector2.png" alt="" className="contact-blob-y" aria-hidden="true" />
 
       <div className="container">
         <motion.div
@@ -98,38 +109,41 @@ export default function Contact() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.3 }}
           >
-            {draftOpened ? (
+            {status === 'sent' ? (
               <div className="form-success card">
                 <span className="success-icon">✉️</span>
-                <h3>Email draft opened</h3>
-                <p>Review the draft in your email app, then press Send. Nothing is sent automatically.</p>
-                <button className="btn btn-outline" onClick={() => setDraftOpened(false)}>Create another draft</button>
-              </div>
-            ) : (
-              <form className="contact-form card" onSubmit={handleSubmit}>
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="contact-name">Your Name</label>
-                    <input id="contact-name" type="text" name="name" value={form.name} onChange={handleChange} placeholder="Your name" autoComplete="name" required />
+                <h3>Message sent</h3>
+                <p>Thank you. I will reply to the email address you gave.</p>
+                <button className="btn btn-outline" onClick={() => setStatus('idle')}>Send another message</button>
+              </div>)
+              : (
+                <form className="contact-form card" onSubmit={handleSubmit}>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="contact-name">Your Name</label>
+                      <input id="contact-name" type="text" name="name" value={form.name} onChange={handleChange} placeholder="Your name" autoComplete="name" required />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="contact-email">Email Address</label>
+                      <input id="contact-email" type="email" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" autoComplete="email" required />
+                    </div>
                   </div>
                   <div className="form-group">
-                    <label htmlFor="contact-email">Email Address</label>
-                    <input id="contact-email" type="email" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" autoComplete="email" required />
+                    <label htmlFor="contact-subject">Subject</label>
+                    <input id="contact-subject" type="text" name="subject" value={form.subject} onChange={handleChange} placeholder="Job opportunity or project discussion" required />
                   </div>
-                </div>
-                <div className="form-group">
-                  <label htmlFor="contact-subject">Subject</label>
-                  <input id="contact-subject" type="text" name="subject" value={form.subject} onChange={handleChange} placeholder="Job opportunity or project discussion" required />
-                </div>
-                <div className="form-group">
-                  <label htmlFor="contact-message">Message</label>
-                  <textarea id="contact-message" name="message" rows={5} value={form.message} onChange={handleChange} placeholder="Tell me about the role, project, or question..." required />
-                </div>
-                <button type="submit" className="btn btn-primary">
-                  <HiPaperAirplane /> Open Email Draft
-                </button>
-              </form>
-            )}
+                  <div className="form-group">
+                    <label htmlFor="contact-message">Message</label>
+                    <textarea id="contact-message" name="message" rows={5} value={form.message} onChange={handleChange} placeholder="Tell me about the role, project, or question..." required />
+                  </div>
+                  <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+                    <HiPaperAirplane /> {status === 'sending' ? 'Sending...' : 'Send Message'}
+                  </button>
+                  {status === 'error' && (
+                    <p role="alert">Something went wrong. Please email me directly at bibashgautam.official@gmail.com.</p>
+                  )}
+                </form>
+              )}
           </motion.div>
         </div>
       </div>
