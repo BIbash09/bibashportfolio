@@ -11,7 +11,7 @@ const EMAIL = 'bibashgautam.official@gmail.com';
 
 const contactInfo = [
   { icon: <HiMail />, label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
-  { icon: <HiPhone />, label: 'Phone', value: '+1 289-600-3517', href: 'tel:+12896003517' },
+  { icon: <HiPhone />, label: 'Phone', value: '+1 289-969-5617', href: 'tel:+12899695617' },
   { icon: <HiLocationMarker />, label: 'Location', value: 'Niagara Falls, ON, Canada', href: 'https://www.google.com/maps/search/?api=1&query=Niagara+Falls%2C+Ontario%2C+Canada' },
   { icon: <FaLinkedin />, label: 'LinkedIn', value: 'linkedin.com/in/bibash-gautam', href: 'https://www.linkedin.com/in/bibash-gautam/' },
   { icon: <FaGithub />, label: 'GitHub', value: 'github.com/BIbash09', href: 'https://github.com/BIbash09' },
